@@ -16,7 +16,7 @@ manifest = {
     "name": "No_Locked_Doors",
     "version_number": version,
     "website_url": "https://github.com/9-7-8/LC_NoLockedDoors",
-    "description": "No locked doors inside the facility: the doors the game would lock stay unlocked. Doors other mods lock still lock. Every player needs it.",
+    "description": "No locked doors inside the facility: the doors the game would lock stay unlocked. No keys in the scrap, no lockpickers in the store, no lock research (Company R&D, Lategame Research). Every player needs it.",
     "dependencies": ["BepInEx-BepInExPack-5.4.2305"],
 }
 assert len(manifest["description"]) <= 250, len(manifest["description"])
