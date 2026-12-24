@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+- **How the crew gets it** (setting `General / UnlockedBy`, replaces `General / Enabled`): `AutoOn` (default) is on from
+  the start, as before. `Store` makes it a one-time purchase in the terminal store (`No Locked Doors`, $150 by default,
+  setting `General / Price`; in an EASY MODE section with Store Sections), kept with the ship until the crew is fired.
+  `CompanyRnD` makes it a one-level Company R&D research project (fed by lock-like scrap); without Company R&D it's sold
+  in the store instead. Until then, doors lock as in the game, and keys, lockpickers and lock research stay. The host's
+  setting counts for everyone; a change counts from the next moon. To turn the mod off, uninstall it.
+- For other mods: `NoLockedDoorsMod.Api.IsActive`.
+
 ## 0.1.1
 - **No keys in the scrap** (setting `Keys / RemoveKeys`, on): keys are left out when the day's scrap is picked, on every
   moon, modded moons too. That's the game's Key and modded items that are keys or have "key" as a word in their name (not

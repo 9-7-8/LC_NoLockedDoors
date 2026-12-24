@@ -25,7 +25,7 @@ namespace NoLockedDoorsMod
 
         internal static void Apply()
         {
-            bool hide = Plugin.HideResearch.Value;
+            bool hide = Plugin.HideResearch.Value && Unlock.Active;   // until the doors stay unlocked, lock research is useful
             // nothing to take back if it was never hidden
             if (!hide && !hiddenNow) return;
             hiddenNow = hide;

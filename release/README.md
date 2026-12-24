@@ -28,12 +28,15 @@ opening locks clutters up the game: no keys in the scrap, no lockpickers in the 
 
 | Setting | Default | What it does |
 |---|---|---|
-| `General / Enabled` | on | Off = doors lock as in the game. Works from the next landing. |
+| `General / UnlockedBy` | AutoOn | How the crew gets it. AutoOn: on from the start. Store: bought once in the terminal store (`buy no locked doors`), kept until the crew is fired. CompanyRnD: researched with [Company R&D](https://github.com/9-7-8/company-rnd) (sold in the store without it). Until then, everything is as in the game. The host's setting counts; from the next moon. |
+| `General / Price` | 150 | The store price (Store). With [Store Sections](https://github.com/9-7-8/LC_StoreSections) it's under EASY MODE. |
 | `Keys / RemoveKeys` | on | Off = keys spawn as scrap as in the game. The host's setting counts; from the next landing. |
 | `Store / HideLockpickers` | on | Off = the store sells lockpickers. Each player's own terminal; at once. |
 | `Research / HideLockResearch` | on | Off = lock research comes back. For Company R&D the host's setting counts; at once. |
 
 With [LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/) installed, it's in its menu.
+
+To turn the mod off, uninstall it.
 
 ## Multiplayer
 

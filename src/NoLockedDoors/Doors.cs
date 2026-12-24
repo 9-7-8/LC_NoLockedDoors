@@ -16,7 +16,7 @@ namespace NoLockedDoorsMod
         static int kept;
 
         [HarmonyPatch(typeof(RoundManager), "SetLockedDoors"), HarmonyPrefix]
-        static void Before() { building = Plugin.Enabled.Value; kept = 0; }
+        static void Before() { building = Unlock.Active; kept = 0; }
 
         [HarmonyPatch(typeof(RoundManager), "SetLockedDoors"), HarmonyFinalizer]
         static Exception After(Exception __exception)

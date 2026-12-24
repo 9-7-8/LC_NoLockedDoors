@@ -11,7 +11,7 @@ Lethal Company v81 mod. GUID `nine78.nolockeddoors`. The player page is [release
 `LevelRandom.NextDouble()` against a falling chance (1.1, then / 1.55) and, on a hit, `LevelRandom.Next(2, 90)` for the
 pick time before calling `DoorLock.LockDoor(timeToLockPick)`.
 
-- `SetLockedDoors` prefix and finalizer: a flag is set while it runs (when `General/Enabled`).
+- `SetLockedDoors` prefix and finalizer: a flag is set while it runs (when `Unlock.Active`).
 - `DoorLock.LockDoor` prefix: skipped while the flag is set; counted for the log line.
 
 The random draws happen in `SetLockedDoors` itself, so `LevelRandom` advances exactly as without the mod and the later
@@ -62,6 +62,22 @@ By reflection (soft dependencies only for load order), at `Awake` and when the s
   `IncludeUpgrade` to undo): not projects, not listed or sold in the `lgu` store, not levelled. Older Lategame Research:
   a warning, nothing changed. Lategame Upgrades without Lategame Research isn't touched.
 
+### Unlocking (`Unlock.cs`, 0.2.0, `General/UnlockedBy`, `General/Price`)
+
+The owner's ask: Store / Company R&D / AutoOn, no Disabled (uninstalling is the off switch); AutoOn is the default and
+the pack's setting. All four parts above only work while `Unlock.Active`:
+
+- AutoOn: always. Store: once bought at the terminal (`buy no locked doors`, a `ParsePlayerSentence` prefix; the line
+  `* No Locked Doors  //  Price: $n` is written after `[buyableItemsList]`, in Store Sections' EASY MODE section, order
+  640). The host takes the credits, saves `NoLockedDoors_Bought` in the save file and clears it in
+  `StartOfRound.ResetShip`. CompanyRnD: `CompanyRnD.Api.IsResearched("nolockeddoors.unlock")`, a one-level project added
+  with `Api.AddUnlock` (tag `lock`) and hidden with `HideProject` in the other modes. Without Company R&D: Store, one
+  warning.
+- The host works it out and sends mode, price, bought and on/off to every player (`nine78.nolockeddoors.unlock.*`
+  named messages), on asking, on every change, and in a `StartOfRound.StartGame` prefix, so research or a LethalConfig
+  change counts from the next moon. A client that hasn't heard from the host gets the game's doors.
+- `Unlock.Changed` re-applies the research hiding. `Api.IsActive` for other mods.
+
 ## Build
 
 `dotnet build -c Release src/NoLockedDoors` (paths in the csproj), then `python -I tools/package_release.py`.
@@ -70,4 +86,4 @@ By reflection (soft dependencies only for load order), at `Awake` and when the s
 
 Built against v81's Assembly-CSharp (`RoundManager.SetLockedDoors`, `DoorLock.LockDoor(float)`, `RoundManager.SpawnScrapInLevel`,
 `Terminal.TextPostProcess`/`ParsePlayerSentence`/`LoadNewNodeIfAffordable`), LethalLevelLoader 1.7.13 and DawnLib 0.9.27
-read for when they change the scrap table, Company R&D 0.19.2 and Lategame Research 0.1.3. Not run in the game yet.
+read for when they change the scrap table, Company R&D 0.19.2 and Lategame Research 0.1.3. 0.2.0 (unlocking) built and checked in code only. Not run in the game yet.

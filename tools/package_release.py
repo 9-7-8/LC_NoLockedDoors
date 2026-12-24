@@ -10,7 +10,7 @@ version = re.search(r"<Version>([0-9.]+)</Version>", open(os.path.join(src, "NoL
 assert f'Version = "{version}"' in open(os.path.join(src, "Plugin.cs"), encoding="utf-8").read(), "Plugin.cs has another version"
 assert re.search(rf"^## {re.escape(version)}$", open(at("release", "CHANGELOG.md"), encoding="utf-8").read(), re.M), "no changelog entry for " + version
 # A mod has to do something when it's installed
-assert 'Config.Bind("General", "Enabled", true,' in open(os.path.join(src, "Plugin.cs"), encoding="utf-8").read(), "it's off by default"
+assert 'cfg.Bind("General", "UnlockedBy", UnlockedBy.AutoOn,' in open(os.path.join(src, "Unlock.cs"), encoding="utf-8").read(), "it isn't on from the start by default"
 
 manifest = {
     "name": "No_Locked_Doors",

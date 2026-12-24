@@ -39,7 +39,7 @@ namespace NoLockedDoorsMod
         static void Before(RoundManager __instance)
         {
             Restore();   // never left over from an earlier call, but don't trust it
-            if (!Plugin.RemoveKeys.Value) return;
+            if (!Plugin.RemoveKeys.Value || !Unlock.Active) return;
             var level = __instance != null ? __instance.currentLevel : null;
             var list = level != null ? level.spawnableScrap : null;
             if (list == null) return;

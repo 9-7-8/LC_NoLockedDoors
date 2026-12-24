@@ -19,6 +19,9 @@ namespace NoLockedDoorsMod
     [HarmonyPatch]
     internal static class Store
     {
+        /// <summary>Hidden only while the doors stay unlocked (until then, lockpickers are useful).</summary>
+        static bool Hide => Plugin.HideLockpickers.Value && Unlock.Active;
+
         static Item[] seenItems;
         static TerminalKeyword[] seenWords;
         static readonly HashSet<int> hidden = new HashSet<int>();
@@ -66,7 +69,7 @@ namespace NoLockedDoorsMod
 
         [HarmonyPatch(typeof(Terminal), "TextPostProcess"), HarmonyPrefix]
         static void ListBefore(string modifiedDisplayText, out bool __state) =>
-            __state = Plugin.HideLockpickers.Value && modifiedDisplayText != null && modifiedDisplayText.Contains("[buyableItemsList]");
+            __state = Hide && modifiedDisplayText != null && modifiedDisplayText.Contains("[buyableItemsList]");
 
         [HarmonyPatch(typeof(Terminal), "TextPostProcess"), HarmonyPostfix]
         static void ListAfter(Terminal __instance, bool __state, ref string __result)
@@ -84,7 +87,7 @@ namespace NoLockedDoorsMod
         [HarmonyPatch(typeof(Terminal), "ParsePlayerSentence"), HarmonyPostfix]
         static void Words(Terminal __instance, ref TerminalNode __result)
         {
-            if (!Plugin.HideLockpickers.Value || !IsHidden(__instance, __result)) return;
+            if (!Hide || !IsHidden(__instance, __result)) return;
             var unknown = Unknown(__instance);
             if (unknown != null) __result = unknown;
         }
@@ -92,7 +95,7 @@ namespace NoLockedDoorsMod
         [HarmonyPatch(typeof(Terminal), "LoadNewNodeIfAffordable"), HarmonyPrefix]
         static bool Buy(Terminal __instance, TerminalNode node)
         {
-            if (!Plugin.HideLockpickers.Value || node == null || node.buyItemIndex < 0) return true;
+            if (!Hide || node == null || node.buyItemIndex < 0) return true;
             Refresh(__instance);
             if (!hidden.Contains(node.buyItemIndex)) return true;
             Plugin.Log.LogInfo("A lockpicker wasn't bought: they're not sold (Store/HideLockpickers).");
